@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXUS | Login</title>
+
+    <style>
+
+        /* =====================================================
+           CONFIGURAÇÕES GERAIS
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(99, 102, 241, 0.25),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(139, 92, 246, 0.20),
+                    transparent 30%
+                ),
+                #080b18;
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           EFEITOS DO FUNDO
+        ===================================================== */
+
+        .background-grid {
+
+            position: fixed;
+
+            inset: 0;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 50px 50px;
+
+            pointer-events: none;
+        }
+
+
+        .orb {
+
+            position: fixed;
+
+            border-radius: 50%;
+
+            filter: blur(80px);
+
+            pointer-events: none;
+        }
+
+
+        .orb1 {
+
+            width: 250px;
+            height: 250px;
+
+            background: rgba(79, 70, 229, 0.25);
+
+            top: -80px;
+            left: -80px;
+        }
+
+
+        .orb2 {
+
+            width: 300px;
+            height: 300px;
+
+            background: rgba(124, 58, 237, 0.18);
+
+            bottom: -120px;
+            right: -100px;
+        }
+
+
+        /* =====================================================
+           CONTAINER PRINCIPAL
+        ===================================================== */
+
+        .container {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: 100%;
+
+            max-width: 1050px;
+
+            margin: 30px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 420px;
+
+            background:
+                rgba(15, 18, 35, 0.88);
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+
+            border-radius: 28px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.5),
+                inset 0 1px rgba(255,255,255,0.05);
+
+            backdrop-filter: blur(20px);
+
+            animation: aparecer 0.8s ease;
+        }
+
+
+        @keyframes aparecer {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(25px)
+                    scale(0.98);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           PAINEL ESQUERDO
+        ===================================================== */
+
+        .informacoes {
+
+            padding: 60px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(79,70,229,0.14),
+                    rgba(124,58,237,0.05)
+                );
+
+            border-right:
+                1px solid rgba(255,255,255,0.06);
+        }
+
+
+        /* =====================================================
+           LOGO
+        ===================================================== */
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 35px;
+        }
+
+
+        .logo-icon {
+
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #6366f1,
+                    #8b5cf6
+                );
+
+            font-size: 21px;
+
+            box-shadow:
+                0 8px 25px rgba(99,102,241,0.35);
+        }
+
+
+        .logo h2 {
+
+            font-size: 23px;
+
+            letter-spacing: 2px;
+        }
+
+
+        .logo span {
+
+            color: #818cf8;
+        }
+
+
+        /* =====================================================
+           TEXTO PRINCIPAL
+        ===================================================== */
+
+        .informacoes h1 {
+
+            font-size: 45px;
+
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+
+            letter-spacing: -1px;
+        }
+
+
+        .informacoes h1 span {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #818cf8,
+                    #a78bfa
+                );
+
+            -webkit-background-clip: text;
+
+            -webkit-text-fill-color: transparent;
+        }
+
+
+        .descricao {
+
+            color: #9ca3af;
+
+            line-height: 1.7;
+
+            max-width: 480px;
+
+            margin-bottom: 35px;
+
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           BENEFÍCIOS
+        ===================================================== */
+
+        .beneficios {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+        }
+
+
+        .beneficio {
+
+            padding: 17px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(255,255,255,0.035);
+
+            border:
+                1px solid rgba(255,255,255,0.06);
+
+            transition: 0.3s;
+        }
+
+
+        .beneficio:hover {
+
+            transform:
+                translateY(-3px);
+
+            background:
+                rgba(99,102,241,0.08);
+
+            border-color:
+                rgba(129,140,248,0.25);
+        }
+
+
+        .beneficio-icon {
+
+            font-size: 20px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .beneficio strong {
+
+            display: block;
+
+            font-size: 13px;
+
+            margin-bottom: 4px;
+        }
+
+
+        .beneficio small {
+
+            color: #6b7280;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           PAINEL DE LOGIN
+        ===================================================== */
+
+        .login {
+
+            padding: 50px 40px;
+
+            background:
+                rgba(9, 12, 24, 0.7);
+        }
+
+
+        .login-top {
+
+            margin-bottom: 30px;
+        }
+
+
+        .login h2 {
+
+            font-size: 28px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .login-subtitulo {
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           MENSAGENS
+        ===================================================== */
+
+        #mensagem {
+
+            text-align: center;
+
+            margin-bottom: 18px;
+
+            font-weight: bold;
+
+            opacity: 1;
+
+            transition:
+                opacity 0.5s ease;
+
+            min-height: 20px;
+
+            font-size: 13px;
+        }
+
+
+        .sucesso {
+
+            color: #4ade80;
+        }
+
+
+        .erro {
+
+            color: #f87171;
+        }
+
+
+        /* =====================================================
+           CAMPOS
+        ===================================================== */
+
+        .campo {
+
+            margin-bottom: 18px;
+        }
+
+
+        .campo label {
+
+            display: block;
+
+            color: #d1d5db;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+
+        .input-container {
+
+            position: relative;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 14px 15px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid rgba(255,255,255,0.09);
+
+            outline: none;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            color: white;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        input::placeholder {
+
+            color: #555b6f;
+        }
+
+
+        input:focus {
+
+            border-color: #6366f1;
+
+            background:
+                rgba(99,102,241,0.06);
+
+            box-shadow:
+                0 0 0 3px rgba(99,102,241,0.12);
+        }
+
+
+        /* =====================================================
+           BOTÃO MOSTRAR SENHA
+        ===================================================== */
+
+        .mostrar-senha {
+
+            position: absolute;
+
+            right: 10px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            background: transparent;
+
+            border: none;
+
+            color: #777d91;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+            width: auto;
+
+            padding: 5px;
+        }
+
+
+        .mostrar-senha:hover {
+
+            color: #a5b4fc;
+
+            background: transparent;
+
+            transform:
+                translateY(-50%);
+        }
+
+
+        /* =====================================================
+           BOTÃO ENTRAR
+        ===================================================== */
+
+        .botao-entrar {
+
+            position: relative;
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 8px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            color: white;
+
+            font-weight: bold;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            box-shadow:
+                0 10px 25px rgba(79,70,229,0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .botao-entrar::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: -100%;
+
+            width: 100%;
+            height: 100%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(255,255,255,0.2),
+                    transparent
+                );
+
+            transition: 0.5s;
+        }
+
+
+        .botao-entrar:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                0 14px 30px rgba(79,70,229,0.35);
+        }
+
+
+        .botao-entrar:hover::before {
+
+            left: 100%;
+        }
+
+
+        .botao-entrar:active {
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =====================================================
+           CADASTRO
+        ===================================================== */
+
+        .cadastro {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            padding-top: 22px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.06);
+
+            color: #6b7280;
+
+            font-size: 13px;
+        }
+
+
+        .cadastro a {
+
+            color: #818cf8;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+            margin-left: 4px;
+
+            transition: 0.2s;
+        }
+
+
+        .cadastro a:hover {
+
+            color: #a5b4fc;
+        }
+
+
+        /* =====================================================
+           RODAPÉ DO LOGIN
+        ===================================================== */
+
+        .seguranca {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 6px;
+
+            color: #4b5563;
+
+            font-size: 10px;
+
+            margin-top: 25px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVIDADE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .container {
+
+                grid-template-columns: 1fr;
+
+                max-width: 450px;
+            }
+
+
+            .informacoes {
+
+                display: none;
+            }
+
+
+            .login {
+
+                padding: 45px 35px;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .container {
+
+                margin: 15px;
+
+                border-radius: 20px;
+            }
+
+
+            .login {
+
+                padding: 35px 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- EFEITOS DO FUNDO -->
+
+    <div class="background-grid"></div>
+
+    <div class="orb orb1"></div>
+
+    <div class="orb orb2"></div>
+
+
+
+    <!-- =====================================================
+         CONTAINER PRINCIPAL
+    ====================================================== -->
+
+    <div class="container">
+
+
+        <!-- =================================================
+             PAINEL DE INFORMAÇÕES
+        ================================================== -->
+
+        <section class="informacoes">
+
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    ◆
+                </div>
+
+                <h2>
+                    NE<span>X</span>US
+                </h2>
+
+            </div>
+
+
+            <h1>
+
+                Conecte-se ao<br>
+
+                <span>
+                    seu universo.
+                </span>
+
+            </h1>
+
+
+            <p class="descricao">
+
+                Uma plataforma criada para manter seus dados,
+                projetos e informações organizados em um único
+                lugar. Entre na sua conta e continue de onde parou.
+
+            </p>
+
+
+            <div class="beneficios">
+
+
+                <div class="beneficio">
+
+                    <div class="beneficio-icon">
+                        🔐
+                    </div>
+
+                    <strong>
+                        Segurança
+                    </strong>
+
+                    <small>
+                        Seus dados protegidos
+                    </small>
+
+                </div>
+
+
+                <div class="beneficio">
+
+                    <div class="beneficio-icon">
+                        ⚡
+                    </div>
+
+                    <strong>
+                        Rápido
+                    </strong>
+
+                    <small>
+                        Acesso simples e rápido
+                    </small>
+
+                </div>
+
+
+                <div class="beneficio">
+
+                    <div class="beneficio-icon">
+                        ☁️
+                    </div>
+
+                    <strong>
+                        Conectado
+                    </strong>
+
+                    <small>
+                        Seus dados em um só lugar
+                    </small>
+
+                </div>
+
+
+                <div class="beneficio">
+
+                    <div class="beneficio-icon">
+                        ✦
+                    </div>
+
+                    <strong>
+                        Experiência
+                    </strong>
+
+                    <small>
+                        Interface moderna
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             PAINEL DE LOGIN
+        ================================================== -->
+
+        <section class="login">
+
+
+            <div class="login-top">
+
+                <h2>
+                    Bem-vindo de volta
+                </h2>
+
+                <p class="login-subtitulo">
+
+                    Entre com seus dados para continuar.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 MENSAGEM
+            ================================================== -->
+
+            <div id="mensagem"></div>
+
+
+
+            <!-- =================================================
+                 FORMULÁRIO
+            ================================================== -->
+
+            <form
+                action="autentificar.php"
+                method="POST"
+            >
+
+
+                <!-- E-MAIL -->
+
+                <div class="campo">
+
+                    <label for="email">
+                        E-MAIL
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SENHA -->
+
+                <div class="campo">
+
+                    <label for="senha">
+                        SENHA
+                    </label>
+
+
+                    <div class="input-container">
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Digite sua senha"
+                            required
+                        >
+
+
+                        <button
+                            type="button"
+                            class="mostrar-senha"
+                            onclick="mostrarSenha()"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BOTÃO -->
+
+                <button
+                    type="submit"
+                    class="botao-entrar"
+                >
+
+                    Entrar na plataforma →
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- =================================================
+                 CADASTRO
+            ================================================== -->
+
+            <div class="cadastro">
+
+                Ainda não possui uma conta?
+
+                <a href="cadastrar.html">
+                    Criar conta
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SEGURANÇA
+            ================================================== -->
+
+            <div class="seguranca">
+
+                🔒 Conexão protegida • Seus dados estão seguros
+
+            </div>
+
+
+        </section>
+
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+
+        /* =====================================================
+           PARÂMETROS DA URL
+        ===================================================== */
+
+        const parametros =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const cadastro =
+            parametros.get("cadastro");
+
+
+        const login =
+            parametros.get("login");
+
+
+        /*
+        | NOVO:
+        | Parâmetro enviado pelo logout.php
+        */
+
+        const logout =
+            parametros.get("logout");
+
+
+        const mensagem =
+            document.getElementById("mensagem");
+
+
+
+        /* =====================================================
+           MOSTRAR MENSAGEM
+        ===================================================== */
+
+        function mostrarMensagem(
+            texto,
+            classe
+        ) {
+
+            mensagem.innerHTML = texto;
+
+            mensagem.classList.add(classe);
+
+            mensagem.style.opacity = "1";
+
+
+            /*
+            | Aguarda 3 segundos
+            */
+
+            setTimeout(() => {
+
+                mensagem.style.opacity = "0";
+
+
+                /*
+                | Aguarda a animação
+                */
+
+                setTimeout(() => {
+
+                    mensagem.innerHTML = "";
+
+                    mensagem.classList.remove(classe);
+
+                    mensagem.style.opacity = "1";
+
+                }, 500);
+
+
+            }, 3000);
+
+        }
+
+
+
+        /* =====================================================
+           MENSAGENS DE CADASTRO
+        ===================================================== */
+
+        if (cadastro === "sucesso") {
+
+            mostrarMensagem(
+                "✅ Cadastro concluído com sucesso!",
+                "sucesso"
+            );
+
+        }
+
+
+        if (cadastro === "email_existente") {
+
+            mostrarMensagem(
+                "⚠️ Este e-mail já está cadastrado.",
+                "erro"
+            );
+
+        }
+
+
+        if (cadastro === "erro") {
+
+            mostrarMensagem(
+                "❌ Erro ao realizar o cadastro.",
+                "erro"
+            );
+
+        }
+
+
+
+        /* =====================================================
+           MENSAGENS DE LOGIN
+        ===================================================== */
+
+        if (login === "senha_incorreta") {
+
+            mostrarMensagem(
+                "❌ Senha incorreta.",
+                "erro"
+            );
+
+        }
+
+
+        if (login === "email_nao_encontrado") {
+
+            mostrarMensagem(
+                "⚠️ E-mail não encontrado.",
+                "erro"
+            );
+
+        }
+
+
+
+        /* =====================================================
+           MENSAGEM DE LOGOUT
+        ===================================================== */
+
+        if (logout === "sucesso") {
+
+            mostrarMensagem(
+                "👋 Você saiu da sua conta com sucesso!",
+                "sucesso"
+            );
+
+        }
+
+
+
+        /* =====================================================
+           MOSTRAR / OCULTAR SENHA
+        ===================================================== */
+
+        function mostrarSenha() {
+
+            const campoSenha =
+                document.getElementById("senha");
+
+
+            const botao =
+                document.querySelector(
+                    ".mostrar-senha"
+                );
+
+
+            if (campoSenha.type === "password") {
+
+                campoSenha.type = "text";
+
+                botao.innerHTML = "Ocultar";
+
+            } else {
+
+                campoSenha.type = "password";
+
+                botao.innerHTML = "Mostrar";
+
+            }
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>
